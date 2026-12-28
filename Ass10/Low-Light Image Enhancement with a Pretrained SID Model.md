@@ -10,8 +10,8 @@ The primary objective of this laboratory assignment is to demonstrate the practi
 ![Simunlated_Low_Light+noise](results/L10_1_2.png) 
 ![Network_Output(Enhanced)](results/L10_1_3.png) 
 
-- The provided MATLAB script serves as a simple framework for detecting metal studs on tires using conventional Image Processing techniques, without relying on deep learning or AI.
-- The core objective is to process tire images, isolate the tire area, identify potential studs based on brightness and morphology, and classify the tire type.
+- The provided MATLAB script runs a pretrained low-light enhancement network (SID) without any training.
+- It darkens a normal image, adds Gaussian noise, passes it through the network, and compares the original, simulated, and enhanced images.
 
 
 ```
