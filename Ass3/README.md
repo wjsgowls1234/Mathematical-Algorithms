@@ -1,47 +1,23 @@
-# week3-Z-transform
+# Assignment 3. Z-Transform
 
-This repository contains MATLAB code that explores the fundamental concepts and key properties of the **Z-transform**. Each task demonstrates how the Z-transform is used to analyze and understand digital signal processing systems.
+Five short tasks on the Z-transform, solved with MATLAB symbolic tools and filter functions.
 
----
+| Task | Topic | Main functions |
+|---|---|---|
+| [A1](code/A1.m) | Finite sequences written as polynomials in `z⁻¹` | `syms`, `pretty` |
+| [A2](code/A2.m) | Infinite sequence `aⁿu[n]`, which converges for `\|z\| > \|a\|` | `ztrans` |
+| [A3](code/A3.m) | Linearity and time shift | `ztrans`, `subs` |
+| [A4](code/A4.m) | Inverse Z-transform | `iztrans` |
+| [A5](code/A5.m) | Pole-zero plot and frequency response of a filter | `zplane`, `freqz` |
 
-## 📘 Task Analysis and Results
+`A3.m` uses the variables defined in `A2.m`, so run A2 first.
 
-### **A1: Finite Sequences**
-- **Objective**: Confirm that the Z-transform of a finite sequence is represented as a polynomial.  
-- **Results**: Using MATLAB's symbolic tools, we verified that the Z-transform of a given sequence matches manual calculations. Finite sequences converge over the entire Z-plane, so no specific Region of Convergence (ROC) is needed.
+## A5. Poles, zeros and frequency response
 
----
+The filter is `H(z) = (1 - 2.4z⁻¹ + 2.88z⁻²) / (1 - 0.8z⁻¹ + 0.64z⁻²)`.
 
-### **A2: Infinite Sequences & ROC**
-- **Objective**: Understand the Z-transform formula and the importance of the Region of Convergence (ROC) for infinite sequences.  
-- **Results**:  
-  - For a right-sided sequence like \(x[n] = a^n u[n]\), the ROC is the area outside the pole (\(|z| > |a|\)).  
-  - For a left-sided sequence, the ROC is inside the pole.  
-  - The ROC is crucial for determining convergence, stability, and causality.
+![Pole-zero plot](images/A5_1.png)
 
----
+![Magnitude response](images/A5_2.png)
 
-### **A3: Z-transform Properties**
-- **Objective**: Apply the linearity and time-shift properties of the Z-transform to simplify complex signals.  
-- **Results**:  
-  - Verified that \( Z\{2x_1[n] - 3x_2[n]\} = 2Z\{x_1[n]\} - 3Z\{x_2[n]\} \).  
-  - Verified the time-shift property: \( Z\{x_1[n-3]\} = z^{-3} Z\{x_1[n]\} \).  
-  - These properties are essential for simplifying signal processing problems.
-
-
-
-### **A4: Inverse Z-transform**
-- **Objective**: Find the original time-domain signal \(x[n]\) from a given \(X(z)\).  
-- **Results**:  
-  - Using MATLAB's `iztrans` function, we performed the inverse transform.  
-  - The **poles** and **ROC** determine whether the signal is right-sided, left-sided, or two-sided.
-
-![A5_1](images/A5_1.png)
-![A5_2](images/A5_2.png)
-### **A5: Frequency Response & Filter Analysis**
-- **Objective**: Analyze how poles and zeros on the Z-plane affect a filter's frequency response.  
-- **Results**:  
-  - The `zplane` plot showed the pole-zero locations.  
-  - Using `freqz`, we plotted magnitude and phase responses.  
-  - Frequencies near poles were amplified, while those near zeros were attenuated.  
-  - This confirmed that the filter passes certain bands while blocking others.
+The poles are inside the unit circle at an angle of about 0.33π, so the filter is stable. The magnitude response peaks near the same frequency. The zeros lie outside the unit circle, so no frequency is removed completely.

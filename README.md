@@ -1,11 +1,14 @@
-# Image Processing in MATLAB
+# Signal and Image Processing in MATLAB
 
-Coursework from my exchange semester at Savonia University of Applied Sciences, Finland (Autumn 2025). The labs cover noise removal, edge detection, exposure correction, and pretrained deep learning models.
+Coursework from my exchange semester at Savonia University of Applied Sciences, Finland (Autumn 2025). The assignments start with basic signals and the Z-transform, then move on to noise removal, edge detection, exposure correction, and pretrained deep learning models.
 
 <br>
 
-| Lab | Topic | Methods |
+| Assignment | Topic | Methods |
 |---|---|---|
+| [Ass1](Ass1/README.md) | From analog to digital signals | Sampling, quantization, encoding |
+| Ass2 ([continuous](Ass2/Continuous/README.md), [discrete](Ass2/Discrete/README.md)) | Basic signals | Impulse, step, ramp, exponential, signum, sinc |
+| [Ass3](Ass3/README.md) | Z-transform | Symbolic transform, pole-zero plot, frequency response |
 | [Ass4](Ass4/Noise%20and%20Filtering.md) | Comparing noise filters | Mean, Gaussian and median filters, MSE |
 | [Ass5](Ass5/Edge%20Detection%20and%20Segmentation.md) | Edge detection and segmentation | Sobel, Prewitt, Canny, LoG, Otsu |
 | [Ass6](Ass6/Integrated%20Image%20Processing.md) | Correcting an overexposed photo | Median filter, CLAHE, gamma correction, low-pass filter |
@@ -14,6 +17,26 @@ Coursework from my exchange semester at Savonia University of Applied Sciences, 
 | [Ass10](Ass10/Low-Light%20Image%20Enhancement%20with%20a%20Pretrained%20SID%20Model.md) | Low-light image enhancement | Pretrained SID model |
 
 Each link opens the full write-up with step-by-step results.
+
+<br>
+
+## Ass1. Sampling
+
+| 1000 Hz | 200 Hz |
+|:---:|:---:|
+| ![1000 Hz](Ass1/01.%201000%20Hz/Sampled%20Signal.png) | ![200 Hz](Ass1/02.%20200%20Hz/Sampled%20Signal.png) |
+
+A 100 Hz sine wave sampled at two rates. At 200 Hz every sample falls on a zero crossing and the signal disappears.
+
+<br>
+
+## Ass3. Z-transform
+
+| Pole-zero plot | Magnitude response |
+|:---:|:---:|
+| ![Pole-zero plot](Ass3/images/A5_1.png) | ![Magnitude response](Ass3/images/A5_2.png) |
+
+The magnitude response peaks near the angle of the poles.
 
 <br>
 
@@ -75,4 +98,4 @@ The background was removed by color before the image was passed to SqueezeNet. B
 
 These are outputs of the pretrained SID model. At × 0.03 it could not recover the shapes, while at × 0.9 the text was readable. The input was a grayscale image copied into four channels instead of real RAW data, so the original colors are not restored.
 
-Code: `Ass4/Lab4.m`, `Ass10/L10.m`. Code for some of the other labs is included in their write-ups.
+Code: MATLAB scripts are included for Ass1 to Ass4 and Ass10. For the other assignments, parts of the code are in the write-ups.
